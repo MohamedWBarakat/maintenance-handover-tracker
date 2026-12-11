@@ -1,0 +1,20 @@
+{
+  "tested_on": "2026-12-09",
+  "unit_test_count": 13,
+  "unit_test_command": "python -m unittest discover -s tests -v",
+  "browser": "Chrome Headless Shell 159",
+  "browser_checks": [
+    "Handover: seeded review desk and audit summary render",
+    "Handover: closure rejected without evidence, then saved with before/after history",
+    "Handover: reopened records require an explicit reason",
+    "Handover: concurrent stale edit is rejected and refresh recovers current values",
+    "Handover: mixed-quality CSV is previewed, quarantined and committed",
+    "Handover: evidence-based handover export and audit navigation work",
+    "Handover: phone layout has no page-level horizontal overflow",
+    "Both applications: no uncaught browser JavaScript errors"
+  ],
+  "remote_ci_run": false,
+  "browser_scope": "Local desktop 1440px and phone 390px; temporary handover database. Browser checks exercised real running application processes.",
+  "unit_test_status": "passed",
+  "browser_status": "passed"
+}

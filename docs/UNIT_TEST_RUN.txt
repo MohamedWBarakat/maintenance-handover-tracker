@@ -1,0 +1,19 @@
+test_audit_events_cannot_be_updated_or_deleted (test_handover.HandoverTests.test_audit_events_cannot_be_updated_or_deleted) ... ok
+test_cannot_close_without_owner_and_reference (test_handover.HandoverTests.test_cannot_close_without_owner_and_reference) ... ok
+test_chain_detects_an_out_of_band_change (test_handover.HandoverTests.test_chain_detects_an_out_of_band_change) ... ok
+test_changed_import_is_rejected (test_handover.HandoverTests.test_changed_import_is_rejected) ... ok
+test_exports_contain_evidence_and_neutralize_spreadsheet_formulas (test_handover.HandoverTests.test_exports_contain_evidence_and_neutralize_spreadsheet_formulas) ... ok
+test_fixture_flags_are_explained (test_handover.HandoverTests.test_fixture_flags_are_explained) ... ok
+test_import_quarantines_every_row_above_the_5000_record_limit (test_handover.HandoverTests.test_import_quarantines_every_row_above_the_5000_record_limit) ... ok
+test_import_replay_does_not_duplicate_records (test_handover.HandoverTests.test_import_replay_does_not_duplicate_records) ... ok
+test_noop_does_not_create_a_second_event (test_handover.HandoverTests.test_noop_does_not_create_a_second_event) ... ok
+test_null_fields_cannot_become_fake_evidence (test_handover.HandoverTests.test_null_fields_cannot_become_fake_evidence) ... ok
+test_preview_quarantines_invalid_rows (test_handover.HandoverTests.test_preview_quarantines_invalid_rows) ... ok
+test_reopening_requires_a_change_reason (test_handover.HandoverTests.test_reopening_requires_a_change_reason) ... ok
+test_stale_edit_cannot_overwrite_newer_change (test_handover.HandoverTests.test_stale_edit_cannot_overwrite_newer_change) ... ok
+test_valid_close_is_persistent_and_has_before_after (test_handover.HandoverTests.test_valid_close_is_persistent_and_has_before_after) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.122s
+
+OK

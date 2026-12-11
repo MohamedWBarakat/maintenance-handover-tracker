@@ -1,0 +1,5 @@
+id,title,site,asset,status,priority,owner,due_at,evidence,note
+WO-2001,Review example delivery note,Oshawa demo depot,Bin B-01,Open,2,Stores desk,2026-12-10T15:00:00+00:00,,CSV import demonstration.
+WO-2002,Closed record without evidence,Bath demo yard,Bin B-02,Closed,2,Stores desk,2026-12-10T15:00:00+00:00,,This row should be quarantined.
+WO-2003,Invalid date example,Bath demo yard,Bin B-03,Open,2,Stores desk,not-a-date,,This row should be quarantined.
+WO-2004,Review example inspection note,Durham demo workshop,Gate G-02,Open,3,Facilities lead,2026-12-11T15:00:00+00:00,,CSV import demonstration.
