@@ -1,0 +1,2 @@
+# Preserve the reference import file byte-for-byte.
+data/import_example.csv -text
