@@ -1,4 +1,4 @@
-# Maintenance Handover Tracker
+# Handover: Every Unclear Record Leaves a Trace
 
 [![Project checks](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml)
 
@@ -72,8 +72,8 @@ The suite exercises rejected closures and atomicity, saved before/after evidence
 
 ## Why this belongs in the portfolio
 
-It demonstrates work that student data/IT roles often involve: organizing records, preparing reports, checking incomplete information, handling corrections and maintaining a clear history. The workflow fits OPG maintenance/stores reporting, municipal facilities or service records, and business data operations. This is an independent student project with no employer affiliation or endorsement.
+It demonstrates work that student data/IT roles often involve: organizing records, preparing reports, checking incomplete information, handling corrections and maintaining a clear history. This is an independent student project with no employer affiliation or endorsement.
 
-Implementation, documentation and tests used AI assistance. Review the code and practise the walkthrough before representing the work in an interview.
+Implementation, documentation and tests used AI assistance.
 
 [Verification record](docs/VERIFICATION.md)
