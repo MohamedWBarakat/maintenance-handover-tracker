@@ -1,6 +1,8 @@
 # Handover: Every Unclear Record Leaves a Trace
 
-Student learning project developed with help from AI coding agents. I’m involved in developing the project and am continuing to review the implementation while learning and applying SQL, record validation and application workflows.
+Student learning project.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml)
 
@@ -75,7 +77,5 @@ The suite exercises rejected closures and atomicity, saved before/after evidence
 ## Why this belongs in the portfolio
 
 It demonstrates work that student data/IT roles often involve: organizing records, preparing reports, checking incomplete information, handling corrections and maintaining a clear history. This is an independent student project with no employer affiliation or endorsement.
-
-Implementation, documentation and tests used AI assistance.
 
 [Verification record](docs/VERIFICATION.md)
