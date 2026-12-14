@@ -1,6 +1,6 @@
 # Handover: Every Unclear Record Leaves a Trace
 
-Student learning project with assisted development. I’m involved in developing the project and am continuing to review the implementation while learning and applying SQL, record validation and application workflows.
+Student learning project developed with help from AI coding agents. I’m involved in developing the project and am continuing to review the implementation while learning and applying SQL, record validation and application workflows.
 
 [![Project checks](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml)
 
