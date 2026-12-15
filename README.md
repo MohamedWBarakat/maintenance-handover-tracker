@@ -74,8 +74,8 @@ The suite exercises rejected closures and atomicity, saved before/after evidence
 - `data/`: documented demonstration fixtures and a mixed-quality import example.
 - [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md): explanation prompts and suggested next experiments.
 
-## Why this belongs in the portfolio
+## What I learned
 
-It demonstrates work that student data/IT roles often involve: organizing records, preparing reports, checking incomplete information, handling corrections and maintaining a clear history. This is an independent student project with no employer affiliation or endorsement.
+This project helped me practise organizing records, preparing reports, checking incomplete information and keeping track of corrections. This is an independent student project with no employer affiliation or endorsement.
 
 [Verification record](docs/VERIFICATION.md)
