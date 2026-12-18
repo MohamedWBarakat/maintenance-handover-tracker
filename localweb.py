@@ -1,4 +1,5 @@
 """Small local JSON/CSV server. Run on loopback for portfolio demonstrations."""
+
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -16,7 +17,7 @@ class ApiError(Exception):
 @dataclass
 class Response:
     body: bytes
-    mime: str = 'application/json; charset=utf-8'
+    mime: str = "application/json; charset=utf-8"
     status: int = 200
     headers: dict = field(default_factory=dict)
 
@@ -25,77 +26,111 @@ class Response:
         return cls(json.dumps(value, allow_nan=False).encode(), status=status)
 
 
-def run(application, static_dir, port):
+def run(application, static_dir, port, users=None):
     static_dir = Path(static_dir).resolve()
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            self.handle_request('GET')
+            self.handle_request("GET")
 
         def do_POST(self):
-            self.handle_request('POST')
+            self.handle_request("POST")
 
         def handle_request(self, method):
             try:
+                principal = None
+                if users:
+                    from handover.accounts import authenticate
+
+                    principal = authenticate(
+                        self.headers.get("Authorization", ""), users
+                    )
+                    if principal is None:
+                        self.send_response(401)
+                        self.send_header(
+                            "WWW-Authenticate", 'Basic realm="Local handover"'
+                        )
+                        self.end_headers()
+                        return
                 parsed = urlsplit(self.path)
                 path = unquote(parsed.path)
-                if not path.startswith('/api/'):
-                    if method != 'GET':
-                        raise ApiError('Method not allowed.', 405)
-                    target = (static_dir / (path.lstrip('/') or 'index.html')).resolve()
+                if not path.startswith("/api/"):
+                    if method != "GET":
+                        raise ApiError("Method not allowed.", 405)
+                    target = (static_dir / (path.lstrip("/") or "index.html")).resolve()
                     if not target.is_relative_to(static_dir) or not target.is_file():
-                        raise ApiError('File not found.', 404)
-                    response = Response(target.read_bytes(), mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
+                        raise ApiError("File not found.", 404)
+                    response = Response(
+                        target.read_bytes(),
+                        mimetypes.guess_type(target.name)[0]
+                        or "application/octet-stream",
+                    )
                 else:
                     payload = None
-                    if method == 'POST':
-                        if self.headers.get_content_type() != 'application/json':
-                            raise ApiError('Use Content-Type: application/json.', 415)
-                        origin = self.headers.get('Origin')
-                        if origin and origin != 'http://' + self.headers.get('Host', ''):
-                            raise ApiError('Cross-origin writes are not accepted.', 403)
-                        size = int(self.headers.get('Content-Length', '0'))
+                    if method == "POST":
+                        if self.headers.get_content_type() != "application/json":
+                            raise ApiError("Use Content-Type: application/json.", 415)
+                        origin = self.headers.get("Origin")
+                        if origin and origin != "http://" + self.headers.get(
+                            "Host", ""
+                        ):
+                            raise ApiError("Cross-origin writes are not accepted.", 403)
+                        size = int(self.headers.get("Content-Length", "0"))
                         if size < 0 or size > 2_000_000:
-                            raise ApiError('The request exceeds the 2 MB limit.', 413)
+                            raise ApiError("The request exceeds the 2 MB limit.", 413)
+
                         def invalid_constant(value):
-                            raise ValueError('Non-finite JSON constants are not accepted.')
-                        payload = json.loads(self.rfile.read(size).decode('utf-8'), parse_constant=invalid_constant)
+                            raise ValueError(
+                                "Non-finite JSON constants are not accepted."
+                            )
+
+                        payload = json.loads(
+                            self.rfile.read(size).decode("utf-8"),
+                            parse_constant=invalid_constant,
+                        )
                         if not isinstance(payload, dict):
-                            raise ApiError('Expected a JSON object.')
-                    response = application(method, path, parse_qs(parsed.query), payload)
+                            raise ApiError("Expected a JSON object.")
+                    response = application(
+                        method, path, parse_qs(parsed.query), payload, principal
+                    )
                     if not isinstance(response, Response):
                         response = Response.json(response)
                 self.send_response(response.status)
-                self.send_header('Content-Type', response.mime)
-                self.send_header('Content-Length', str(len(response.body)))
-                self.send_header('Cache-Control', 'no-store')
-                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header("Content-Type", response.mime)
+                self.send_header("Content-Length", str(len(response.body)))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
                 for name, value in response.headers.items():
                     self.send_header(name, value)
                 self.end_headers()
                 self.wfile.write(response.body)
             except (ApiError, ValueError, UnicodeError) as exc:
-                response = Response.json({'error': str(exc)}, getattr(exc, 'status', 400))
+                response = Response.json(
+                    {"error": str(exc)}, getattr(exc, "status", 400)
+                )
                 self.send_response(response.status)
-                self.send_header('Content-Type', response.mime)
-                self.send_header('Content-Length', str(len(response.body)))
+                self.send_header("Content-Type", response.mime)
+                self.send_header("Content-Length", str(len(response.body)))
                 self.end_headers()
                 self.wfile.write(response.body)
             except Exception:
                 import traceback
+
                 traceback.print_exc()
-                response = Response.json({'error': 'The request failed. See the local server terminal.'}, 500)
+                response = Response.json(
+                    {"error": "The request failed. See the local server terminal."}, 500
+                )
                 self.send_response(500)
-                self.send_header('Content-Type', response.mime)
-                self.send_header('Content-Length', str(len(response.body)))
+                self.send_header("Content-Type", response.mime)
+                self.send_header("Content-Length", str(len(response.body)))
                 self.end_headers()
                 self.wfile.write(response.body)
 
         def log_message(self, format, *args):
             pass
 
-    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
-    print(f'Open http://127.0.0.1:{port}', flush=True)
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"Open http://127.0.0.1:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

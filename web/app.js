@@ -34,6 +34,10 @@ function renderQueue() {
 
 function renderSnapshot(data) {
   snapshot=data;
+  if(data.principal)reviewer=data.principal;
+  const d=data.dashboard;
+  $('#rollups').innerHTML='<table><thead><tr><th>Site</th><th>Orders</th><th>Unresolved</th><th>Overdue</th><th>Blocked</th><th>Reviewers</th></tr></thead><tbody>'+d.sites.map(r=>'<tr>'+[r.site,r.total,r.unresolved,r.overdue,r.blocked,r.reviewers].map(v=>'<td>'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><h3>Closed records by last update (UTC)</h3>'+d.closures.map(r=>'<div>'+r.day+' <meter min="0" max="'+Math.max(...d.closures.map(x=>x.total))+'" value="'+r.total+'"></meter> '+r.total+'</div>').join('');
+
   const summary=data.summary;
   const cards=[['Active records',summary.active,'Open, blocked or awaiting review'],['Need attention',summary.flagged,'Records with an explainable flag'],['Missing owner',summary.missing_owner,'Someone needs the next action'],['Application audit',data.audit.valid?'Verified':'Check failed',`${data.audit.checked} saved events checked`]];
   $('#metrics').innerHTML=cards.map(([label,value,sub])=>`<section class="metric"><div class="metric-label">${escapeHtml(label)}</div><div class="metric-value ${typeof value==='string'?'audit-ok':''}">${escapeHtml(value)}</div><div class="metric-sub">${escapeHtml(sub)}</div></section>`).join('');
@@ -57,12 +61,16 @@ async function selectRecord(id) {
 function renderDetail(item) {
   if(!item) { $('#detail').innerHTML='<p class="empty">Choose a record to inspect.</p>'; return; }
   $('#detail').innerHTML=`<p class="eyebrow">${escapeHtml(item.id)} / VERSION ${item.version}</p><h2>${escapeHtml(item.title)}</h2><p class="small muted">${escapeHtml(item.site)} · ${escapeHtml(item.asset)}</p><div class="detail-flags ${item.flags.length?'':'detail-clean'}">${item.flags.length?item.flags.map((flag)=>`<p><strong>${escapeHtml(flag.title)}</strong><br>${escapeHtml(flag.detail)}</p>`).join(''):'No documentation flags at the selected analysis time.'}</div><form id="recordForm"><div class="field"><label for="owner">Owner or responsible team</label><input id="owner" name="owner" value="${escapeHtml(item.owner)}" maxlength="400"></div><div class="field-row"><div class="field"><label for="status">Status</label><select id="status" name="status">${statuses.map((status)=>`<option ${status===item.status?'selected':''}>${escapeHtml(status)}</option>`).join('')}</select></div><div class="field"><label for="priority">Priority</label><select id="priority" name="priority">${[1,2,3].map((value)=>`<option value="${value}" ${value===item.priority?'selected':''}>${value} · ${['High','Standard','Routine'][value-1]}</option>`).join('')}</select></div></div><div class="field"><label for="due">Due time, UTC</label><input id="due" name="due" type="datetime-local" value="${escapeHtml(item.due_at.slice(0,16))}" required></div><div class="field"><label for="evidence">Evidence reference</label><input id="evidence" name="evidence" value="${escapeHtml(item.evidence)}" maxlength="400" placeholder="Supporting record ID or link"><p class="help">Required when closing. A reference still needs human verification.</p></div><div class="field"><label for="note">Current record note</label><textarea id="note" name="note" maxlength="1200">${escapeHtml(item.note)}</textarea></div><div class="field"><label for="changeNote">Reason for this change</label><textarea id="changeNote" name="changeNote" maxlength="1200" placeholder="Required when reopening a closed record"></textarea></div><div class="field reviewer"><label for="reviewer">Recorded reviewer or team</label><input id="reviewer" name="reviewer" value="${escapeHtml(reviewer)}" required maxlength="100"><p class="help">Self-entered reviewer label for this local demonstration.</p></div><button class="button full spaced" type="submit">Save update</button><div id="recordMessage" role="status" aria-live="polite" hidden></div></form><details class="record-history"><summary>View this record’s history</summary><div id="recordHistory"><p class="muted small">Loading history…</p></div></details>`;
+  if(snapshot.principal){
+    $('#reviewer').readOnly=true;$('#reviewer').nextElementSibling.textContent='Account recorded by the server.';
+    if(snapshot.principal==='employee')for(const id of ['status','priority','due'])$('#'+id).disabled=true;
+  }
   $('#recordForm').addEventListener('submit',async(event)=>{
     event.preventDefault();
     const values=new FormData(event.target);
     reviewer=String(values.get('reviewer'));
     try {
-      await api(`/api/orders/${encodeURIComponent(item.id)}`,{expected_version:item.version,actor:reviewer,as_of:clock(),change_note:String(values.get('changeNote')),patch:{owner:String(values.get('owner')),status:String(values.get('status')),priority:Number(values.get('priority')),due_at:String(values.get('due'))+':00+00:00',evidence:String(values.get('evidence')),note:String(values.get('note'))}});
+      await api(`/api/orders/${encodeURIComponent(item.id)}`,{expected_version:item.version,actor:reviewer,as_of:clock(),change_note:String(values.get('changeNote')),patch:snapshot.principal==='employee'?{owner:values.get('owner'),evidence:values.get('evidence'),note:values.get('note')}:{owner:String(values.get('owner')),status:String(values.get('status')),priority:Number(values.get('priority')),due_at:String(values.get('due'))+':00+00:00',evidence:String(values.get('evidence')),note:String(values.get('note'))}});
       await load();message('Saved '+item.id+' with a new audit event.',true);
     } catch(error) { message(error.message); }
   });
