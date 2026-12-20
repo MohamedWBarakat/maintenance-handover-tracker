@@ -29,11 +29,11 @@ erDiagram
 
 [![Project checks](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml)
 
-**The next shift inherits every unclear work record.**
+## How the handover works
 
 This desk helps a reviewer find missing owners, overdue records, unexplained blockers and closures without evidence. Every correction keeps its before-and-after state. A generated handover brief tells the next reviewer exactly which records still need attention.
 
-The project grows from a practical record-keeping problem relevant to maintenance, stores and facilities work. It uses 15 purpose-built demonstration records, not OPG or other employer data.
+The project grows from a practical record-keeping problem relevant to maintenance, stores and facilities work. The default local app starts with 15 example orders. The browser preview and the large local example use 315. All records are simulated and independent of OPG.
 
 ## Run locally
 
@@ -95,7 +95,6 @@ The suite exercises rejected closures and atomicity, saved before/after evidence
 - `app.py`: JSON and export routes.
 - `web/`: responsive review desk, record history, import preview and audit view.
 - `data/`: documented demonstration fixtures and a mixed-quality import example.
-- [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md): explanation prompts and suggested next experiments.
 
 ## What I learned
 
@@ -103,4 +102,4 @@ This project helped me practise organizing records, preparing reports, checking 
 
 [Verification record](docs/VERIFICATION.md)
 
-Independent project. AI assistance used for development and documentation.
+Independent project.
