@@ -2,7 +2,7 @@
 
 When I worked with inspection records at OPG, I learned how important it is to know who owns the next step. Try closing WO-1042 without an owner, then add the missing details and inspect the [updated history](after.png). Search all 315 simulated orders by ID, title or owner. Filter by site and status to see which orders still need attention.
 
-[**Explore work orders**](https://dw733.github.io/applied-data-science-portfolio/handover.html) · [Download HTML](https://github.com/dw733/maintenance-handover-tracker/raw/refs/heads/main/explore.html)
+[**Explore work orders**](https://mohamedwbarakat.github.io/applied-data-science-portfolio/handover.html) · [Download HTML](https://github.com/MohamedWBarakat/maintenance-handover-tracker/raw/refs/heads/main/explore.html)
 
 ![Maintenance handover tracker interactive preview](preview.png)
 
@@ -27,7 +27,7 @@ erDiagram
     }
 ```
 
-[![Project checks](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/maintenance-handover-tracker/actions/workflows/tests.yml)
+[![Project checks](https://github.com/MohamedWBarakat/maintenance-handover-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/MohamedWBarakat/maintenance-handover-tracker/actions/workflows/tests.yml)
 
 ## How the handover works
 
